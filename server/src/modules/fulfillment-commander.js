@@ -416,7 +416,7 @@ class FulfillmentCommander {
       } );
     }
 
-    pickItem.unpick();
+    await pickItem.unpick();
 
     await orderPick.save();
 

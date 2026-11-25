@@ -4,8 +4,6 @@ import type { Connection } from 'mongoose';
 
 import * as incomingShipment from './incoming-shipment';
 import * as shopifyOrder from './shopify-order';
-import * as shopifyOrderPick from './shopify-order-pick';
-
 
 import { appSettingSchema, type AppSettingData, type AppSettingModel } from './app-setting';
 import { lotSchema, type LotData, type LotModel } from './lot'
@@ -17,12 +15,12 @@ import { productSchema, type ProductData, type ProductModel } from './product'
 import { fallbackProductSchema, type FallbackProductData, type FallbackProductModel } from './fallback-product'
 import { manifestSchema, type ManifestData, type ManifestModel } from './manifest'
 import { inventoryPalletSchema, type InventoryPalletData, type InventoryPalletModel } from './inventory-pallet'
+import { shopifyOrderPickSchema, type ShopifyOrderPickData, type ShopifyOrderPickModel } from './shopify-order-pick'
 
 class ModelCommander {
 
   private IncomingShipment;
   private ShopifyOrder;
-  private ShopifyOrderPick;
 
   private conn: Connection
   private AppSetting: AppSettingModel
@@ -35,6 +33,7 @@ class ModelCommander {
   private FallbackProductData: FallbackProductModel
   private Manifest: ManifestModel
   private InventoryPallet: InventoryPalletModel
+  private ShopifyOrderPick: ShopifyOrderPickModel
 
   constructor( mongooseConnection: Connection ) {
     this.conn = mongooseConnection;
@@ -42,8 +41,6 @@ class ModelCommander {
     // initialize models
     this.IncomingShipment = mongooseConnection.model( 'IncomingShipment', incomingShipment.schema );
     this.ShopifyOrder = mongooseConnection.model( 'ShopifyOrder', shopifyOrder.schema );
-    this.ShopifyOrderPick = mongooseConnection.model( 'ShopifyOrderPick', shopifyOrderPick.schema );
-
 
     this.AppSetting = mongooseConnection.model<AppSettingData, AppSettingModel>( 'AppSetting', appSettingSchema )
     this.Announcement = mongooseConnection.model<AnnouncementData, AnnouncementModel>( 'Announcement', announcementSchema )
@@ -55,6 +52,7 @@ class ModelCommander {
     this.FallbackProductData = mongooseConnection.model<FallbackProductData, FallbackProductModel>( 'FallbackProductData', fallbackProductSchema )
     this.Manifest = mongooseConnection.model<ManifestData, ManifestModel>( 'Manifest', manifestSchema )
     this.InventoryPallet = mongooseConnection.model<InventoryPalletData, InventoryPalletModel>( 'InventoryPallet', inventoryPalletSchema )
+    this.ShopifyOrderPick = mongooseConnection.model<ShopifyOrderPickData, ShopifyOrderPickModel>( 'ShopifyOrderPick', shopifyOrderPickSchema )
 
   }
 

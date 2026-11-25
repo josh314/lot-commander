@@ -78,9 +78,17 @@ class AuthorizationError extends MyError {
   }
 }
 
+class ServerError extends MyError {
+  constructor( message ) {
+    super( message || 'Internal server error' );
+  }
+}
+
+
 module.exports = {
   //base
   ClientError,
+  ServerError,
 
   //derived
   AuthorizationError,
@@ -88,5 +96,5 @@ module.exports = {
   InvalidRequestError,
   ResourceNotFoundError,
   ChildResourceNotFoundError,
-  ExternalMediaNotFoundError
+  ExternalMediaNotFoundError,
 };
