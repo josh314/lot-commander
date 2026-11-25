@@ -46,6 +46,22 @@ One quirk worth knowing: pressing Ctrl-C during `npm run demon` prints an `npm e
 
 Run `npm run demon` (backend, port `8080`) and `npm run dev` (new client, port `9000`) in separate terminals. Visit `http://localhost:9000` — the client's Vite dev server proxies `/api`, `/login`, `/logout` through to the backend with `changeOrigin: true`, so cookies and sessions work exactly as they would in production; an unauthenticated visit redirects to the backend's real `/login` page.
 
+### Mongoose models + TypeScript
+
+As `server/src/models/` is migrated to TypeScript file-by-file, each model follows the same naming convention (see `lot.ts` or `package.ts` for a full example):
+
+| Type | Shape | Purpose |
+|---|---|---|
+| `<Base>Data` | Plain fields only — no `_id`, timestamps, or methods | The create-input shape, e.g. what you'd pass to `new Lot({...})` |
+| `<Base>Record` | `DataRecord<Data>` (from `server/src/models/utils.ts`) | `Data` plus `_id` and timestamps — what's actually stored |
+| `<Base>Methods` | Hand-written interface | The schema's instance methods, typed explicitly |
+| `<Base>` | `HydratedDocument<Record, Methods>` | The hydrated document type — think "an instance of the model" |
+| `<Base>Model` | `ModelFor<Data, Methods, Base, Record>` (also from `utils.ts`) | The Model type — think "the model's constructor/class itself" |
+
+A model with no methods that call other methods on `this`, and no subdocument-array fields, can skip the ceremony entirely and use `HydratedDocument<InferSchemaType<typeof schema>>` instead (see `counter.ts`/`announcement.ts`).
+
+This convention exists because mongoose's own type inference breaks down past a certain complexity: a method that calls a sibling method via `this` needs the schema's generics threaded through explicitly, and once that happens, a couple of things stop working automatically (timestamps no longer infer, and `.lean()` can silently lose `_id`/timestamp typing unless every `model()` call site repeats the generics). See the "Mongoose Models + TypeScript" section of `CLAUDE.md` for the specific gotchas and how to work around them.
+
 ## Configuration
 
 Config is loaded asynchronously at startup by `server/src/load-config.js` using the following precedence:

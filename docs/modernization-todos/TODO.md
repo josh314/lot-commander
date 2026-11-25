@@ -102,6 +102,59 @@ Found scanning the `26.0.1-rc` legacy-client tag against `server/`. Still presen
 
 ## Server / Backend
 
+- [ ] not specifically part of this modernization but can't fetch media on the backend:
+  - GET /api/media/?s3=https%3A%2F%2Flot-images.s3.us-east-1.amazonaws.com%2F68deb45822d1642da12f6f86%2FNo%252Btricks%252C%252Bjust%252Btreats%252B-%252B2025-10-04T093340.642.jpg 500 9.419 ms - 40
+  CredentialsProviderError: Could not load credentials from any providers
+      at /Users/josh/dev/apps/lot-commander/node_modules/@aws-sdk/credential-provider-node/dist-cjs/index.js:155:15
+      at /Users/josh/dev/apps/lot-commander/node_modules/@aws-sdk/credential-provider-node/dist-cjs/index.js:82:26
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async provider (/Users/josh/dev/apps/lot-commander/node_modules/@aws-sdk/credential-provider-node/dist-cjs/index.js:47:13)
+      at async /Users/josh/dev/apps/lot-commander/node_modules/@smithy/core/dist-cjs/index.js:59:23
+      at async /Users/josh/dev/apps/lot-commander/node_modules/@aws-sdk/middleware-sdk-s3/dist-cjs/submodules/s3/index.js:89:20
+      at async /Users/josh/dev/apps/lot-commander/node_modules/@aws-sdk/core/dist-cjs/submodules/client/index.js:125:26
+      at async get (/Users/josh/dev/apps/lot-commander/server/src/routers/media.js:70:20) {
+    tryNextLink: false
+  }
+  - probably a local issue
+
+- [ ] `ServerError` (new in `server/src/errors.js`, sibling to `ClientError`,
+      both extending `MyError`) needs its throw sites audited — it was added
+      for `pick-item.ts`'s `unpick()` (an internal precondition: `pkg` must
+      already be populated before calling), which had been wrongly using
+      `IllegalActionError` (a `ClientError` — maps to a 400) for something
+      that's a bug in the *caller*, not bad request data. A grep of every
+      `new IllegalActionError(...)` site turned up more of the same:
+  - [ ] should move to `ServerError`:
+    - [ ] `server/src/models/lot.ts:222` (`getMediaArray`'s invalid
+          `MediaType` check) — already flagged above as removable once
+          typing is complete; reclassify in the meantime, since it's
+          reachable only via an untyped caller passing a bad literal, not
+          via any HTTP request
+    - [ ] `server/src/modules/media-server.js:171` (`storeStream`'s invalid
+          `mediaType` check) — `routers/media.js` already validates
+          `mediaType` against `'images'|'videos'` before any code path
+          reaches `storeStream`, so this is defense against a future
+          internal caller skipping that check, not end-user input
+  - [ ] worth a second look (fires from a model/schema layer that doesn't
+        know whether its caller was an HTTP request or internal code, so
+        "client error" is only sometimes the right framing):
+    - [ ] `server/src/models/app-setting.ts:60` (value/type mismatch,
+          `pre('save')` hook)
+    - [ ] `server/src/modules/shopify-gql.js:689` (`setShopMetafield`'s
+          blank-value check) — didn't trace every call site; could be
+          client- or internally-originated depending on caller
+  - [ ] confirmed genuine client errors, no change needed: the 4 throws in
+        `routers/media.js` (malformed upload request), `routers/lots.js:454,458`
+        (state conflict triggered by a client action), the duplicate-handle
+        errors in `modules/inventory-commander.js` and `lot-db-client.js:80`,
+        and the invalid-ObjectId checks in `fulfillment-commander.js:57,105`
+        and `shopify-orders.js:156` — all directly validate request-derived
+        data at a router/request boundary
+  - [ ] separately, `fulfillment-commander.js:384` conflates "package not
+        found" and "package already fulfilled" into one `IllegalActionError`
+        branch/message — not a `ServerError` candidate, but worth splitting
+        into a `ResourceNotFoundError` + a more specific message
+
 - [ ] Migrate config loading from SSM Parameter Store to ECS task-definition
       envars — see `Infrastructure` in `CLAUDE.md`.
 
@@ -124,6 +177,18 @@ Found scanning the `26.0.1-rc` legacy-client tag against `server/`. Still presen
   - [ ] the HTML shell `server/src/views/layouts/index.hbs` should serve the react app, not the angular scripts — confirmed actively broken as of the bstock/quick-lots/script-builder cleanup (`0cda243`): `app.js`/`app.css` already 404 since `client-legacy/` was deleted (`1572bac`), and `/build/ng-app-server-data.js`/`ng-app-server-code.js` now 404 too since `script-builder.js`'s route was removed. The SPA catch-all (`routers/index.js`'s `router.get('/{*splat}', ...)` → `main.hbs`) currently renders a non-functional page
   - [ ] after the server is typed, can remove logic or throws (and tests of such logic) that only trigger on invalid type paths (e.g., `getMediaArray` with an invalid `MediaType`)
     - [ ] throw logic in `getMediaArray` and the test of this logic
+
+- [ ] migrate mongoose models to TS
+  - anticipate issues:
+    - [ ] incoming-shipment
+      - virtuals
+    - [ ] shopify-order
+      - virtuals
+    - [ ] shopify-order-pick
+      - [ ] PickItem.unpick requires the `pkg` field to be populated with a full document, not just an ObjectId
+  - testing
+
+    
 
 ## Shared code
 
