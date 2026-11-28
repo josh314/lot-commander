@@ -6,7 +6,7 @@ import { setPackagingTypeFromShippingItems } from './set-packaging-type-from-shi
 import * as enums from '@shared/enums'
 import type { LotStatus, Condition, Marketplace, PackagingType, Category } from '@shared/enums'
 import { ChildResourceNotFoundError, IllegalActionError } from '../errors'
-import { __DEFAULT_PRICE_VALUE_PCT__ } from '../constants'
+import { DEFAULT_PRICE_VALUE_PCT } from '../constants'
 
 /*************************************************
  * Types
@@ -341,7 +341,7 @@ lotSchema.pre( 'validate', function() {
 lotSchema.pre( 'save', function() {
 
   if( !this.priceValuePercentage || this.priceValuePercentage < 0 ) {
-    this.priceValuePercentage = __DEFAULT_PRICE_VALUE_PCT__
+    this.priceValuePercentage = DEFAULT_PRICE_VALUE_PCT
   }
 
 } )

@@ -6,7 +6,7 @@ import {
 } from 'mongoose'
 
 import { inventoryPalletSchema, type InventoryPalletData, type InventoryPalletModel } from './inventory-pallet'
-import { __DEFAULT_PRICE_VALUE_PCT__ } from '../constants'
+import { DEFAULT_PRICE_VALUE_PCT } from '../constants'
 
 let mongod: MongoMemoryServer
 let connection: Connection
@@ -89,7 +89,7 @@ describe('pre-save hook', () => {
   it('sets default price value if not provided', async () => {
     const pallet = new InventoryPallet({})
     await pallet.save()
-    expect(pallet.priceValuePercentage).toBe(__DEFAULT_PRICE_VALUE_PCT__)
+    expect(pallet.priceValuePercentage).toBe(DEFAULT_PRICE_VALUE_PCT)
   })
 
   it('Falsey strings are undefined', async () => {

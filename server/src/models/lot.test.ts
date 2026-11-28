@@ -10,7 +10,7 @@ import * as enums from '@shared/enums'
 import type { LotMediaData } from './lot-media'
 import { lotSchema, type LotData, type LotModel, type MediaType } from './lot'
 import { ChildResourceNotFoundError, IllegalActionError } from '../errors'
-import { __DEFAULT_PRICE_VALUE_PCT__ } from '../constants'
+import { DEFAULT_PRICE_VALUE_PCT } from '../constants'
 
 let mongod: MongoMemoryServer
 let connection: Connection
@@ -471,7 +471,7 @@ describe('pre-save hook', () => {
       handle: 'test-handle'
     })
     await lot.save()
-    expect(lot.priceValuePercentage).toBe( __DEFAULT_PRICE_VALUE_PCT__ )
+    expect(lot.priceValuePercentage).toBe( DEFAULT_PRICE_VALUE_PCT )
   })
 
   it('fix invalid priceValuePercentage on initialization and edit and let valid values pass', async () => {
@@ -480,11 +480,11 @@ describe('pre-save hook', () => {
       priceValuePercentage: -10
     })
     await lot.save()
-    expect(lot.priceValuePercentage).toBe( __DEFAULT_PRICE_VALUE_PCT__ )
+    expect(lot.priceValuePercentage).toBe( DEFAULT_PRICE_VALUE_PCT )
 
     lot.priceValuePercentage = -20
     await lot.save()
-    expect(lot.priceValuePercentage).toBe( __DEFAULT_PRICE_VALUE_PCT__ )
+    expect(lot.priceValuePercentage).toBe( DEFAULT_PRICE_VALUE_PCT )
 
     const okValue = 50
     lot.priceValuePercentage = okValue

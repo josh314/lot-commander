@@ -4,7 +4,6 @@ import { lotMediaSchema, type LotMedia, type LotMediaArray } from './lot-media'
 import { setPackagingTypeFromShippingItems } from './set-packaging-type-from-shipping-items'
 import * as enums from '@shared/enums'
 import type { PackagingType, Condition, Category } from '@shared/enums'
-import { __DEFAULT_PRICE_VALUE_PCT__ } from '../constants'
 
 
 /*************************************************

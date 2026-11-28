@@ -1,5 +1,5 @@
 const {
-  __DEFAULT_PRICE_VALUE_PCT__
+  DEFAULT_PRICE_VALUE_PCT
 } = require( '../constants' );
 
 const mongoose = require('mongoose');
@@ -85,7 +85,7 @@ incomingShipmentSchema.virtual( 'cost' )
 incomingShipmentSchema.pre( 'save', function() {
 
   if( !this.priceValuePercentage || this.priceValuePercentage < 0 ) {
-    this.priceValuePercentage = __DEFAULT_PRICE_VALUE_PCT__;
+    this.priceValuePercentage = DEFAULT_PRICE_VALUE_PCT;
   }
 
   if( 'totalUnits' in this ) {

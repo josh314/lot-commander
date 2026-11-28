@@ -5,7 +5,7 @@ import { lotMediaSchema, type LotMedia, type LotMediaArray } from './lot-media'
 import { setPackagingTypeFromShippingItems } from './set-packaging-type-from-shipping-items'
 import * as enums from '@shared/enums'
 import type { Condition, PackagingType, Category } from '@shared/enums'
-import { __DEFAULT_PRICE_VALUE_PCT__ } from '../constants'
+import { DEFAULT_PRICE_VALUE_PCT } from '../constants'
 import { splitGroupSchema, type SplitGroup, type SplitGroupArray } from './split-group'
 
 
@@ -214,7 +214,7 @@ inventoryPalletSchema.pre( 'validate', function() {
 inventoryPalletSchema.pre( 'save', function() {
 
   if( !this.priceValuePercentage || this.priceValuePercentage < 0 ) {
-    this.priceValuePercentage = __DEFAULT_PRICE_VALUE_PCT__
+    this.priceValuePercentage = DEFAULT_PRICE_VALUE_PCT
   }
 
   // In the below, we normalize falsy properties for the string-valued fields. This actually completely removes the property
