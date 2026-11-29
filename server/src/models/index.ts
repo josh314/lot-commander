@@ -2,7 +2,6 @@
 
 import type { Connection } from 'mongoose';
 
-import * as incomingShipment from './incoming-shipment';
 import * as shopifyOrder from './shopify-order';
 
 import { appSettingSchema, type AppSettingData, type AppSettingModel } from './app-setting';
@@ -16,10 +15,10 @@ import { fallbackProductSchema, type FallbackProductData, type FallbackProductMo
 import { manifestSchema, type ManifestData, type ManifestModel } from './manifest'
 import { inventoryPalletSchema, type InventoryPalletData, type InventoryPalletModel } from './inventory-pallet'
 import { shopifyOrderPickSchema, type ShopifyOrderPickData, type ShopifyOrderPickModel } from './shopify-order-pick'
+import { incomingShipmentSchema, type IncomingShipmentData, type IncomingShipmentModel } from './incoming-shipment'
 
 class ModelCommander {
 
-  private IncomingShipment;
   private ShopifyOrder;
 
   private conn: Connection
@@ -34,12 +33,12 @@ class ModelCommander {
   private Manifest: ManifestModel
   private InventoryPallet: InventoryPalletModel
   private ShopifyOrderPick: ShopifyOrderPickModel
+  private IncomingShipment: IncomingShipmentModel
 
   constructor( mongooseConnection: Connection ) {
     this.conn = mongooseConnection;
 
     // initialize models
-    this.IncomingShipment = mongooseConnection.model( 'IncomingShipment', incomingShipment.schema );
     this.ShopifyOrder = mongooseConnection.model( 'ShopifyOrder', shopifyOrder.schema );
 
     this.AppSetting = mongooseConnection.model<AppSettingData, AppSettingModel>( 'AppSetting', appSettingSchema )
@@ -53,6 +52,7 @@ class ModelCommander {
     this.Manifest = mongooseConnection.model<ManifestData, ManifestModel>( 'Manifest', manifestSchema )
     this.InventoryPallet = mongooseConnection.model<InventoryPalletData, InventoryPalletModel>( 'InventoryPallet', inventoryPalletSchema )
     this.ShopifyOrderPick = mongooseConnection.model<ShopifyOrderPickData, ShopifyOrderPickModel>( 'ShopifyOrderPick', shopifyOrderPickSchema )
+    this.IncomingShipment = mongooseConnection.model<IncomingShipmentData, IncomingShipmentModel>( 'IncomingShipment', incomingShipmentSchema )
 
   }
 
