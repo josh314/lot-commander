@@ -100,6 +100,18 @@ export const bundleTypes = [
   'cosmetics__loreal',
 ] as const
 
+export const displayFulfillmentStatusEnum = [
+  'FULFILLED',
+  'IN_PROGRESS',
+  'ON_HOLD',
+  'OPEN',
+  'PARTIALLY_FULFILLED',
+  'PENDING_FULFILLMENT',
+  'RESTOCKED',
+  'SCHEDULED',
+  'UNFULFILLED',
+] as const
+
 
 export type PackagingType = (typeof packagingTypes)[number]
 export type WeightUnit = (typeof weightUnits)[number]
@@ -111,6 +123,7 @@ export type CounterHandle = (typeof counterHandles)[number]
 export type Condition = (typeof conditions)[number]
 export type Category = (typeof categories)[number]
 export type BundleType = (typeof bundleTypes)[number]
+export type DisplayFulfillmentStatus = (typeof displayFulfillmentStatusEnum)[number]
 
 /************** App Setting Type System **************
  *

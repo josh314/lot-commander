@@ -1,10 +1,6 @@
-/* eslint-disable @typescript-eslint/no-unsafe-assignment */
+import type { Connection } from 'mongoose'
 
-import type { Connection } from 'mongoose';
-
-import * as shopifyOrder from './shopify-order';
-
-import { appSettingSchema, type AppSettingData, type AppSettingModel } from './app-setting';
+import { appSettingSchema, type AppSettingData, type AppSettingModel } from './app-setting'
 import { lotSchema, type LotData, type LotModel } from './lot'
 import { counterSchema, type CounterData,type CounterModel } from './counter'
 import { announcementSchema, type AnnouncementData, type AnnouncementModel } from './announcement'
@@ -16,10 +12,9 @@ import { manifestSchema, type ManifestData, type ManifestModel } from './manifes
 import { inventoryPalletSchema, type InventoryPalletData, type InventoryPalletModel } from './inventory-pallet'
 import { shopifyOrderPickSchema, type ShopifyOrderPickData, type ShopifyOrderPickModel } from './shopify-order-pick'
 import { incomingShipmentSchema, type IncomingShipmentData, type IncomingShipmentModel } from './incoming-shipment'
+import { shopifyOrderSchema, type ShopifyOrderData, type ShopifyOrderModel } from './shopify-order'
 
-class ModelCommander {
-
-  private ShopifyOrder;
+export class ModelCommander {
 
   private conn: Connection
   private AppSetting: AppSettingModel
@@ -34,13 +29,12 @@ class ModelCommander {
   private InventoryPallet: InventoryPalletModel
   private ShopifyOrderPick: ShopifyOrderPickModel
   private IncomingShipment: IncomingShipmentModel
+  private ShopifyOrder: ShopifyOrderModel
 
   constructor( mongooseConnection: Connection ) {
-    this.conn = mongooseConnection;
+    this.conn = mongooseConnection
 
     // initialize models
-    this.ShopifyOrder = mongooseConnection.model( 'ShopifyOrder', shopifyOrder.schema );
-
     this.AppSetting = mongooseConnection.model<AppSettingData, AppSettingModel>( 'AppSetting', appSettingSchema )
     this.Announcement = mongooseConnection.model<AnnouncementData, AnnouncementModel>( 'Announcement', announcementSchema )
     this.Counter = mongooseConnection.model<CounterData, CounterModel>( 'Counter', counterSchema )
@@ -53,9 +47,10 @@ class ModelCommander {
     this.InventoryPallet = mongooseConnection.model<InventoryPalletData, InventoryPalletModel>( 'InventoryPallet', inventoryPalletSchema )
     this.ShopifyOrderPick = mongooseConnection.model<ShopifyOrderPickData, ShopifyOrderPickModel>( 'ShopifyOrderPick', shopifyOrderPickSchema )
     this.IncomingShipment = mongooseConnection.model<IncomingShipmentData, IncomingShipmentModel>( 'IncomingShipment', incomingShipmentSchema )
+    this.ShopifyOrder = mongooseConnection.model<ShopifyOrderData, ShopifyOrderModel>( 'ShopifyOrder', shopifyOrderSchema )
 
   }
 
 }
 
-module.exports = ModelCommander;
+module.exports = ModelCommander
