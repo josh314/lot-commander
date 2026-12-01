@@ -158,18 +158,6 @@ Found scanning the `26.0.1-rc` legacy-client tag against `server/`. Still presen
 - [ ] Migrate config loading from SSM Parameter Store to ECS task-definition
       envars — see `Infrastructure` in `CLAUDE.md`.
 
-- [ ] Two copies of `setPackagingTypeFromShippingItems` currently exist:
-      `server/src/models/shipping-item.ts` (`$_`-param version, still needed
-      by untouched `server/src/models/inventory-pallet.js`) and
-      `server/src/models/set-packaging-type-from-shipping-items.ts`
-      (`this`-bound version, used by the new `lot.ts`). These are no longer
-      meant to be identical: the pallet-size predicate in
-      `set-packaging-type-from-shipping-items.ts` was deliberately changed
-      from exact-equality (`=== 2000/60/48/48`) to `>=`, and this is now the
-      intended criterion going forward. When `inventory-pallet.js`/
-      `splitGroupSchema` are migrated to TS, update their copy to the same
-      `>=` criterion and collapse to one shared implementation.
-
 - [ ] non-handlebars login page
 
 - [ ] LAST!: deprecate server features that are no longer needed by the new client
@@ -178,17 +166,6 @@ Found scanning the `26.0.1-rc` legacy-client tag against `server/`. Still presen
   - [ ] after the server is typed, can remove logic or throws (and tests of such logic) that only trigger on invalid type paths (e.g., `getMediaArray` with an invalid `MediaType`)
     - [ ] throw logic in `getMediaArray` and the test of this logic
 
-- [ ] migrate mongoose models to TS
-  - anticipate issues:
-    - [ ] incoming-shipment
-      - virtuals
-    - [ ] shopify-order
-      - virtuals
-    - [ ] shopify-order-pick
-      - [ ] PickItem.unpick requires the `pkg` field to be populated with a full document, not just an ObjectId
-  - testing
-
-    
 
 ## Shared code
 
