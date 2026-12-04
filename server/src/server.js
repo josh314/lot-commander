@@ -266,8 +266,8 @@ class Server {
     const countCommander = new CountCommander( models.Counter );
 
     // Lot DB
-    const LotDbClient = require('./modules/lot-db-client').Client;
-    const lotdb = new LotDbClient( Object.assign( { countCommander }, models ) );
+    const { LotDbClient } = require('./modules/lot-db-client');
+    const lotdb = new LotDbClient( models.Lot, countCommander );
 
     // Managing scanned inventory manifest db entries
     const ManifestDbClient = require('./modules/manifest-db-client');

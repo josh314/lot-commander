@@ -42,9 +42,9 @@ describe('appendPopulationQueries', () => {
       populate: vi.fn().mockReturnThis()
     }
     const populationPaths = ['shipment']
-    /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-argument */
+    /* eslint-disable @typescript-eslint/no-explicit-any */
     appendPopulationQueries(mockQuery as any, populationPaths)
-    /* eslint-enable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-argument */
+    /* eslint-enable @typescript-eslint/no-explicit-any */
     expect(mockQuery.populate).toHaveBeenCalledWith([
       { path: 'shipment' }
     ])
@@ -56,9 +56,9 @@ describe('appendPopulationQueries', () => {
       populate: vi.fn().mockReturnThis()
     }
     const populationPaths = ['shipment', 'shipment.palletsReceived']
-    /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-argument */
+    /* eslint-disable @typescript-eslint/no-explicit-any */
     appendPopulationQueries(mockQuery as any, populationPaths)
-    /* eslint-enable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-argument */
+    /* eslint-enable @typescript-eslint/no-explicit-any */
     expect(mockQuery.populate).toHaveBeenCalledWith([
       { path: 'shipment', populate: { path: 'palletsReceived' } }
     ])
@@ -70,9 +70,9 @@ describe('appendPopulationQueries', () => {
       populate: vi.fn().mockReturnThis()
     }
     const populationPaths = ['shipment.palletsReceived']
-    /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-argument */
+    /* eslint-disable @typescript-eslint/no-explicit-any */
     appendPopulationQueries(mockQuery as any, populationPaths)
-    /* eslint-enable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-argument */
+    /* eslint-enable @typescript-eslint/no-explicit-any */
     expect(mockQuery.populate).toHaveBeenCalledWith([
       { path: 'shipment', populate: { path: 'palletsReceived' } }
     ])
@@ -84,9 +84,9 @@ describe('appendPopulationQueries', () => {
       populate: vi.fn().mockReturnThis()
     }
     const populationPaths = ['shipment', 'shipment.palletsReceived', 'lot' ]
-    /* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-argument */
+    /* eslint-disable @typescript-eslint/no-explicit-any */
     appendPopulationQueries(mockQuery as any, populationPaths)
-    /* eslint-enable @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-argument */
+    /* eslint-enable @typescript-eslint/no-explicit-any */
     expect(mockQuery.populate).toHaveBeenCalledWith([
       { path: 'shipment', populate: { path: 'palletsReceived' } },
       { path: 'lot' }

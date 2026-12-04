@@ -40,7 +40,7 @@ export function populationPathsFromQuery( qps: Record<string, string> ): string[
 
 //Note: that this only supports two levels of the path, i.e. 'shipment' & 'shipment.palletsReceived'.
 // If we have a reason to go deeper, we'll need to put together some sort of recursive solution.
-export function appendPopulationQueries<T,U>( query: Query<T,U>, populationPaths: string[] ): Query<T,U>{
+export function appendPopulationQueries<Q extends Query<unknown,unknown>>( query: Q, populationPaths: string[] ): Q {
 
   const populationSets = populationPaths.reduce( ( acc, path: string ) => {
 
@@ -83,6 +83,7 @@ export function appendPopulationQueries<T,U>( query: Query<T,U>, populationPaths
     }
   }
 
-  return query.populate( pathObjects )
+  return query.populate( pathObjects ) as Q
 
 }
+

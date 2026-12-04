@@ -23,3 +23,7 @@ export function buildMongoListQuery( qp: api.RequestListQueryParams ) {
   return { skip, num: _num, sortParams, filterParams }
 
 }
+
+export function setProp<T, K extends keyof T>( obj: T, key: K, value: T[K] ): void {
+  obj[ key ] = value
+}

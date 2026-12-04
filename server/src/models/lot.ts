@@ -29,10 +29,11 @@ interface SubmittedListing {
   }
 }
 
-interface ThirdPartyManifest {
+export interface ThirdPartyManifest {
   dbId?: string
   blockId?: string
   filename?: string
+  totalUnits?: number
 }
 
 export interface LotData {
@@ -46,9 +47,9 @@ export interface LotData {
   totalUnits?: number
   estimatedRetailValue?: number
   priceValuePercentage?: number
-  status: LotStatus
+  status?: LotStatus
   destinationMarketplace?: Marketplace
-  submittedListings: Array<SubmittedListing>
+  submittedListings?: Array<SubmittedListing>
   listingData?: {
     title: string
     body: string
@@ -56,15 +57,15 @@ export interface LotData {
   listedDate?: Date
   soldDate?: Date
   shippedDate?: Date
-  images: Array<LotMedia>
-  videos: Array<LotMedia>
+  images?: Array<LotMedia>
+  videos?: Array<LotMedia>
   unmanifested?: boolean
   manifestId?: string
-  thirdPartyManifests: Array<ThirdPartyManifest>
+  thirdPartyManifests?: Array<ThirdPartyManifest>
   manifestFileLocation?: string
   numBoxes?: number
   packagingType?: PackagingType
-  shippingItems: Array<ShippingItem>
+  shippingItems?: Array<ShippingItem>
   isDeleted?: boolean
 
 }

@@ -14,6 +14,22 @@ import { shopifyOrderPickSchema, type ShopifyOrderPickData, type ShopifyOrderPic
 import { incomingShipmentSchema, type IncomingShipmentData, type IncomingShipmentModel } from './incoming-shipment'
 import { shopifyOrderSchema, type ShopifyOrderData, type ShopifyOrderModel } from './shopify-order'
 
+export type {
+  AppSettingModel,
+  LotModel,
+  CounterModel,
+  AnnouncementModel,
+  PackageModel,
+  BundleModel,
+  ProductModel,
+  FallbackProductModel,
+  ManifestModel,
+  InventoryPalletModel,
+  ShopifyOrderPickModel,
+  IncomingShipmentModel,
+  ShopifyOrderModel
+}
+
 export class ModelCommander {
 
   private conn: Connection

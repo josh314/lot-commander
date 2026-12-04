@@ -1,7 +1,10 @@
 import { describe, it, expect } from 'vitest'
 
 import type { SortDir } from '@shared/api'
-import { buildMongoListQuery } from './utils'
+import {
+  buildMongoListQuery,
+  setProp
+} from './utils'
 
 describe('buildMongoListQuery', () => {
 
@@ -29,6 +32,22 @@ describe('buildMongoListQuery', () => {
     const qp = {}
     const result = buildMongoListQuery(qp)
     expect(result.sortParams).toEqual({ createdAt: 1 })
+  })
+
+})
+
+describe('setProp', () => {
+
+  it('should set a property on an object', () => {
+    const obj: Record<string, string> = {}
+    setProp(obj, 'key', 'value')
+    expect(obj.key).toBe('value')
+  })
+
+  it('should overwrite an existing property', () => {
+    const obj: Record<string, string> = { key: 'oldValue' }
+    setProp(obj, 'key', 'newValue')
+    expect(obj.key).toBe('newValue')
   })
 
 })
