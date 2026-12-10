@@ -40,7 +40,7 @@ class Server {
 
     this.app = express();
 
-    this.app.set('env', this.config.env || 'production' );
+    this.app.set('env', this.config.env );
 
     const port = this.config.port;
     if(!port) {

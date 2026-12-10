@@ -1,4 +1,4 @@
-const loadConfig = require('./load-config');
+const { loadConfig } = require('./config');
 
 const Server = require('./server');
 

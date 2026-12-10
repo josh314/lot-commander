@@ -464,11 +464,15 @@ function routes({ aiBackfill, inventoryCommander, lotdb, manifests }) {
 
       const { lot } = await lotdb.editLot( lotId, { status: 'Pending Data' } );
 
-      await sfn.send( new StartExecutionCommand({
-        stateMachineArn: aiBackfill.aggregateStateMachineArn,
-        name: `agg-${ lotId }-${ Date.now() }`,
-        input: JSON.stringify( { lotId } ),
-      }) );
+      if( aiBackfill ) {
+
+        await sfn.send( new StartExecutionCommand({
+          stateMachineArn: aiBackfill.aggregateStateMachineArn,
+          name: `agg-${ lotId }-${ Date.now() }`,
+          input: JSON.stringify( { lotId } ),
+        }) );
+
+      }
 
       res.json( { lot: lot || existingLot } );
 

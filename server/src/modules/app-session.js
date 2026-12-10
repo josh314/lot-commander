@@ -1,7 +1,7 @@
 //Set up mongo store for flash messages
 const session = require('express-session');
 const MongoStore = require('connect-mongodb-session')(session);
-const { isLocal } = require('../load-config');
+const { isLocal } = require('../config');
 
 async function fetchSessionSecrets() {
   if (isLocal()) {

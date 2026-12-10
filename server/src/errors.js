@@ -84,6 +84,12 @@ class ServerError extends MyError {
   }
 }
 
+class ConfigurationError extends MyError {
+  constructor( message ) {
+    super( message || 'Configuration error' );
+  }
+}
+
 
 module.exports = {
   //base
@@ -92,6 +98,7 @@ module.exports = {
 
   //derived
   AuthorizationError,
+  ConfigurationError,
   IllegalActionError,
   InvalidRequestError,
   ResourceNotFoundError,

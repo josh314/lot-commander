@@ -158,6 +158,36 @@ Found scanning the `26.0.1-rc` legacy-client tag against `server/`. Still presen
 - [ ] Migrate config loading from SSM Parameter Store to ECS task-definition
       envars — see `Infrastructure` in `CLAUDE.md`.
 
+- [ ] Unify the two independent on/off switches for aiBackfill functionality:
+      `routers/lots.js`'s `finishScanning` now guards on config *presence*
+      (`aiBackfill && aiBackfill.aggregateStateMachineArn`, gating whether the
+      Step Functions aggregate execution fires), while `product-data.js`'s
+      `createFetchJobIfLotNotLocked` guards on the separate
+      `appSettings.isEnabled('aiBackfillEnabled')` app-setting (gating
+      whether a fetch-job marker gets created). Right now an operator can
+      turn one off without the other — decide whether these should share a
+      single switch or whether the two-switch split is intentional (config
+      presence = "is this env wired for it at all", app setting = "is the
+      feature live right now"), and document the decision either way.
+
+- [ ] Audit TS module methods (beyond `manifest-db-client.ts`'s
+      `updateManifest`/`saveManifest`, fixed via `ManifestData & { _id: string }`)
+      for params typed as a full `<Base>Record` when the caller actually
+      crossed an HTTP/JSON boundary first — `_id`/timestamps arrive as
+      strings there, not `Types.ObjectId`/`Date`, so the `*Record` type is
+      lying about runtime shape at that call site. Root cause:
+      `Lot.manifestId` is schema'd as plain `String` (`lot.ts:160`), not an
+      `ObjectId` ref, so `routers/lots.js`'s `saveManifestForLot` hands
+      `manifest-db-client.ts` a real string `_id`. Don't widen the shared
+      `DataRecord`/`<Base>Record` utility itself to accommodate this — it'd
+      weaken typing for the (overwhelming) majority of call sites where
+      `_id` really is hydrated from Mongo. Separately: once a real manifest
+      HTTP route exists, model its wire payload via a `shared/src/api/manifests.ts`
+      `DTOSchema` (`_id`/`createdAt`/`updatedAt` as `z.string()`), matching
+      `announcements.ts`/`counters.ts`/`lots.ts`'s existing convention —
+      that's the right shape for an actual request/response body, distinct
+      from this narrower in-module parameter fix.
+
 - [ ] non-handlebars login page
 
 - [ ] LAST!: deprecate server features that are no longer needed by the new client
