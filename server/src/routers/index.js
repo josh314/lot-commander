@@ -13,8 +13,8 @@ const announcements = require('./announcements');
 
 //routes
 function routes({
-  aiBackfill,
   appSettings,
+  config,
   countCommander,
   eventsDbClient,
   fulfillmentCommander,
@@ -40,7 +40,7 @@ function routes({
   router.use('/api/users', require('./users')( { users: userDbClient } ) );
 
   // lots api
-  router.use('/api/lots', require( './lots' )( { aiBackfill, inventoryCommander, lotdb, manifests } ) );
+  router.use('/api/lots', require( './lots' )( { config, inventoryCommander, lotdb, manifests } ) );
 
   // product data
   router.use('/api/product-data', require('./product-data')( { productData } ) );

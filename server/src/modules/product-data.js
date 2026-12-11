@@ -74,11 +74,11 @@ class $_ {
 
   constructor( {
     appSettings,
+    config,
     FallbackProductData,
     fnskuToAsin,
     InternalProductData,
     Lot,
-    settings,
     traject,
     upcItemDb,
   } ) {
@@ -87,11 +87,11 @@ class $_ {
       this,
       {
         appSettings,
+        config,
         FallbackProductData,
         fnskuToAsin,
         InternalProductData,
         Lot,
-        settings,
         traject,
         upcItemDb,
       }
@@ -151,7 +151,7 @@ class $_ {
     }
 
     const params = {
-      Bucket: this.settings.jobsBucket,
+      Bucket: this.config.aiBackfill.jobsBucket,
       Key: `fetch/${ lotId }/${ barcode }`,
       Body: Buffer.alloc( 0 ), // '' is falsy, so content-length middleware skips setting the header
     };
@@ -267,7 +267,7 @@ class $_ {
   async queueProductDataFetching( barcodes ) {
 
     const params = {
-      Bucket: global.__config.s3.productDataJobs.bucket,
+      Bucket: this.config.s3.productDataJobs.bucket,
       Key: `jobs/${ ( new Date() ).toISOString().replace(/[-:]/g, '') }.txt`,
       Body: Readable.from( barcodes.map( _ => _ + '\n' ) ),
       ContentType: 'text/plain',

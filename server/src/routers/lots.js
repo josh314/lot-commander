@@ -66,7 +66,7 @@ function listLotsFilterParamsFromQueryParams( qp ) {
  *
  **********/
 
-function routes({ aiBackfill, inventoryCommander, lotdb, manifests }) {
+function routes({ config, inventoryCommander, lotdb, manifests }) {
   const router = new express.Router();
 
   /*******************************************
@@ -464,10 +464,10 @@ function routes({ aiBackfill, inventoryCommander, lotdb, manifests }) {
 
       const { lot } = await lotdb.editLot( lotId, { status: 'Pending Data' } );
 
-      if( aiBackfill ) {
+      if( config.aiBackfill ) {
 
         await sfn.send( new StartExecutionCommand({
-          stateMachineArn: aiBackfill.aggregateStateMachineArn,
+          stateMachineArn: config.aiBackfill.aggregateStateMachineArn,
           name: `agg-${ lotId }-${ Date.now() }`,
           input: JSON.stringify( { lotId } ),
         }) );
